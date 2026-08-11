@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ink: #000000;
+  --paper: #ffffff;
+  --parchment: #f1e9d2;
+  --apricot: #f9c596;
+  --accent: #770077;
+
+  --background: #ffffff;
+  --background-soft: #f1e9d2;
+  --surface: #ffffff;
+  --surface-2: #f7f5f0;
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --foreground: #0a0a0a;
+  --muted: #6b6b6b;
+
+  --radius: 1rem;
+}
+
+.dark {
+  --background: #050505;
+  --background-soft: #0d0d0d;
+  --surface: #101010;
+  --surface-2: #161616;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --foreground: #f5f2ea;
+  --muted: #9a9a9a;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-parchment: var(--parchment);
+  --color-apricot: var(--apricot);
+  --color-accent: var(--accent);
+
+  --color-background: var(--background);
+  --color-background-soft: var(--background-soft);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border-subtle: var(--border-subtle);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius) - 8px);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    from { background-position: 0 0; }
+    to { background-position: -200% 0; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--accent) 30%, var(--border-subtle));
+}
+
+.glass {
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-subtle);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.mesh-glow {
+  background-image:
+    radial-gradient(40% 40% at 20% 20%, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 70%),
+    radial-gradient(35% 35% at 85% 15%, color-mix(in srgb, var(--apricot) 30%, transparent) 0%, transparent 70%),
+    radial-gradient(45% 45% at 50% 100%, color-mix(in srgb, var(--parchment) 20%, transparent) 0%, transparent 70%);
+}

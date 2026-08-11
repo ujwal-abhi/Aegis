@@ -1,0 +1,34 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# Aegis Design System
+
+This is the component library behind **Aegis** — a personal life OS interface built
+with Next.js 15, Tailwind CSS v4, and Radix UI primitives.
+
+## Palette
+
+| Token | Hex | Usage |
+|---|---|---|
+| Ink | `#000000` | Text on light surfaces, deep backgrounds |
+| Paper | `#FFFFFF` | Light-mode surfaces |
+| Parchment | `#F1E9D2` | Warm background accents, light-mode base |
+| Apricot | `#F9C596` | Secondary accent, health/warm data |
+| Accent (purple) | `#770077` | Primary accent, CTAs, active states |
+
+Use the **Theme** toolbar item above (circle icon) to switch these stories between
+dark and light mode — dark is Aegis's default.
+
+## Structure
+
+- `components/ui` — primitives (this library): Button, Card, Badge, Input, Tabs, Dialog,
+  Dropdown Menu, Switch, Avatar, Progress, Command Palette, and more.
+- `components/layout` — app chrome: Sidebar, Topbar, Mobile Nav, Command Palette wiring.
+- `components/dashboard`, `components/chat`, `components/finance`, `components/health` —
+  feature-specific widgets built on top of the primitives above.
+
+All primitives are built with Radix UI for accessibility and behavior, styled with
+Tailwind CSS v4 tokens defined in `app/globals.css`, and composed with
+`class-variance-authority` for variants — the same pattern the shadcn/ui CLI generates,
+written by hand here since this environment didn't have network access to the CLI.
